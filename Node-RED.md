@@ -13,7 +13,7 @@ Die einzelnen Programme bzw. Dateien sind im Readme aufgeführt.
 
 ## Flows
 
-[[https://github.com/tethys/Tinkerforge_outdoor_weather_bricklet/blob/master/Screenshot_2018-10-16 Node-RED.png|alt=Flows]]
+[[https://github.com/tethys/Tinkerforge_outdoor_weather_bricklet/blob/master/Bilder/Screenshot_2018-10-19%20Node-RED(1).png|alt=Flows]]
 
 Momentan besteht das ganze aus 4 Flows. Im ersten werden die Daten von Mosquitto per _sub abonniert und empfangen. Dann werden sie in ein JSON-Objekt umgewandelt und als Live-Daten im Dashboard angezeigt. Danach werden sie wieder zu einem msg.payload zusammengeführt und minütlich in einer Tabelle (adaten) als JSONB in der Node-RED PostgreSQL-Datenbank abgespeichert. Der DB-Node gibt einen leeren Array als Input aus, der drei Trigger (5 Minuten, 1 Stund und 1 Tag) auslöst. Diese berechnen von adaten die durchschnittlichen Werte sowie Maxima und Minima aus. Diese werden ebenso als JSONB in den Tabellen _5min, _1h und _1d abgespeichert. Aus diesen Tabellen werden die Daten für die einzelnen Diagramme abgefragt und formatiert. Das Löschen von alten Datensätzen in adaten muss ich noch implementieren. Auf diese Weise werden nicht all zu viele Daten abgespeichert und das Darstellen der Diagramme wird beschleunigt, weil nicht Tausende Datenpunkte dargestellt werden müssen. Die Diagramme sind im letzten Flow.
 
