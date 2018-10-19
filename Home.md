@@ -26,3 +26,12 @@ Via API (HTTP-GET) werden im Flow "Sonne" die täglichen Zeiten vom Sonnenauf- u
 [[https://github.com/tethys/Tinkerforge_outdoor_weather_bricklet/blob/master/Screenshot_2018-10-16%20pgAdmin%204.png]]
 
 Hier ist die Datenbank sowie die einzelnen Tabellen dargestellt.
+
+## Diagramme
+
+Die Diagramme sind in 1h, 24h, 1 Woche sowie 1 Monat unterteilt. 
+Man kann sowohl die die Linien- und Balkendiagramme betrachten. Bei den Balkendiagrammen werden die Minima, Maxima, Durchschnitt und der letzte Wert angezeigt (oben rechts). 
+Die Daten für diese Diagramme werden entweder aus der DB geholt oder aus den Live-Werten. Die Werte der Balkendiagramme werden in einem JSON-File im ./Node-RED Verzeichnis abgespeichert, damit sie bei einem Deploy nicht verloren gehen. 
+Ein Spezialfall stellt der Niederschlag dar. Das Bricklet gibt nur die Summe aus. D.h. wenn es gestern geregnet hat, verändert sich dieser Wert nicht und man könnte meinen, dass es permanent regnet, obwohl das nicht der Fall ist. Deshalb habe ich eine Schleife eingebaut, die den aktuellen Wert mit dem Wert vor einer Minute aus der DB subtrahiert. Die Schleife ist im Subflow "Daten" oben rechts zu sehen. Dieser Subflow gibt die einzelnen Werte aus. Im Prinzip besteht er aus den ersten Nodes des ersten Flows. Ich habe sie der Einfachheit in einem Subflow abgespeichert, damit die Daten einfacher weiter bearbeitet werden können.
+
+[[https://github.com/tethys/Tinkerforge_outdoor_weather_bricklet/blob/master/Bilder/Screenshot_2018-10-19%20Node-RED.png]]
